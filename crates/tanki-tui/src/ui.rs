@@ -1336,6 +1336,10 @@ fn hint_text(hints: &[(&str, &str)]) -> String {
         .join("  ")
 }
 
+fn buf_line(frame: &mut Frame, area: Rect, text: &str) {
+    frame.render_widget(Line::from(Span::raw(text.to_owned())), area);
+}
+
 #[cfg(test)]
 mod bitmap_background_tests {
     use super::*;
@@ -1366,8 +1370,4 @@ mod bitmap_background_tests {
         assert_eq!(buf[(7, 4)].bg, Color::Rgb(35, 45, 55));
         assert_eq!(buf[(0, 5)].bg, Color::Reset);
     }
-}
-
-fn buf_line(frame: &mut Frame, area: Rect, text: &str) {
-    frame.render_widget(Line::from(Span::raw(text.to_owned())), area);
 }
