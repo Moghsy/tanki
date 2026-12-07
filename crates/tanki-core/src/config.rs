@@ -120,8 +120,8 @@ impl EditorSettings {
 
 /// The AnkiConnect-compatible API (PLAN 8.14, Phase 6), `[connect]`.
 /// Defaults follow AnkiConnect: loopback port 8765, no key, origin
-/// `http://localhost`.
-#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+/// `http://localhost`. The TUI serves it unless `in_tui = false`.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct ConnectSettings {
     /// Address to bind, `host:port` [default: 127.0.0.1:8765].
@@ -131,8 +131,19 @@ pub struct ConnectSettings {
     /// Extra allowed CORS origins (AnkiConnect `webCorsOriginList`); `*`
     /// allows any origin.
     pub cors_origins: Vec<String>,
-    /// Also serve the API while the TUI runs.
+    /// Also serve the API while the TUI runs [default: true].
     pub in_tui: bool,
+}
+
+impl Default for ConnectSettings {
+    fn default() -> Self {
+        Self {
+            bind: None,
+            api_key: None,
+            cors_origins: Vec::new(),
+            in_tui: true,
+        }
+    }
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -325,6 +336,14 @@ fn write_atomic(path: &Path, data: &[u8], mode: u32) -> Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn tui_serves_unless_turned_off() {
+        let parse = |text: &str| toml::from_str::<Config>(text).unwrap().connect.in_tui;
+        assert!(parse(""));
+        assert!(parse("[connect]\nbind = \"127.0.0.1:9000\"\n"));
+        assert!(!parse("[connect]\nin_tui = false\n"));
+    }
 
     #[test]
     fn search_history_is_newest_first_unique_and_capped() {

@@ -56,6 +56,10 @@ struct Args {
     /// Video display using mpv; in-terminal modes pause TUI drawing.
     #[arg(long, global = true, value_enum, default_value = "window")]
     video_output: VideoArg,
+    /// Do not serve the AnkiConnect API while the TUI runs (it is served by
+    /// default; `[connect] in_tui = false` in config.toml turns it off too).
+    #[arg(long, global = true)]
+    no_serve: bool,
     #[command(subcommand)]
     command: Option<CliCommand>,
 }
@@ -584,6 +588,7 @@ fn run_tui(
             config: config_path(args),
             base: actor.profile_dir().parent().map(Path::to_path_buf),
             playback: playback_options(args),
+            serve: !args.no_serve,
         },
     )?;
     auto_sync(actor, args, "close");

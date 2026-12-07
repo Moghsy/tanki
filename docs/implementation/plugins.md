@@ -189,7 +189,8 @@ Unknown, ungranted or malformed messages drop the plugin. Handshake timeout is
   `plugin:<name>:<id>` and can be bound in the keymap. The built-in
   `open-code-tour` action goes away.
 - **Collection access:** plugins never open the collection. Writes go through
-  tanki's AnkiConnect endpoint (`[connect] in_tui = true`).
+  tanki's AnkiConnect endpoint, which the TUI serves unless
+  `[connect] in_tui = false` or `--no-serve`.
 
 ## 6. Code-tour as the first plugin
 

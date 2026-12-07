@@ -167,8 +167,10 @@ synthetic collection, rather than interactive browser-extension sessions.
 Additional checks cover optional API keys, permission discovery, CORS,
 preflight, media attachments, duplicate scope and unsupported actions.
 `serve_cli.rs` checks CLI/config overrides, lock conflict exit 20, SIGINT
-shutdown, and reopening the collection afterwards. `connect.in_tui` starts
-the same server in a scoped thread and joins it before closing the actor.
+shutdown, and reopening the collection afterwards. `connect.in_tui` (default
+true; `--no-serve` overrides it for one run) starts the same server in a scoped
+thread and joins it before closing the actor. A port that cannot be bound is a
+warning, not an error, and the terminal check runs before the bind.
 Media URL downloads are explicitly unsupported. `guiBrowse` is headless.
 
 ### Custom scheduling verification

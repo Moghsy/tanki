@@ -37,6 +37,9 @@ pub struct Options {
     pub config: Option<std::path::PathBuf>,
     /// The Anki base folder (profiles on the Tools screen).
     pub base: Option<std::path::PathBuf>,
+    /// Serve the AnkiConnect API while the TUI runs, unless config.toml
+    /// sets `[connect] in_tui = false`.
+    pub serve: bool,
 }
 
 impl Default for Options {
@@ -48,6 +51,7 @@ impl Default for Options {
             keymap: Keymap::default(),
             config: None,
             base: None,
+            serve: true,
         }
     }
 }
@@ -63,12 +67,25 @@ pub fn run(actor: &CollectionActor, options: Options) -> io::Result<Option<Strin
         .transpose()
         .map_err(io::Error::other)?
         .unwrap_or_default();
-    if !config.connect.in_tui {
+    // Before binding, so a non-terminal run never holds the port.
+    require_terminal()?;
+    if !options.serve || !config.connect.in_tui {
         return run_inner(actor, options);
     }
     let api =
         tanki_connect::ServeOptions::from_settings(&config.connect).map_err(io::Error::other)?;
-    let listener = std::net::TcpListener::bind(api.bind)?;
+    // Serving is on by default, so a taken port (Anki desktop, another tanki)
+    // must not keep the TUI from starting.
+    let listener = match std::net::TcpListener::bind(api.bind) {
+        Ok(listener) => listener,
+        Err(error) => {
+            eprintln!(
+                "tanki: AnkiConnect not served: cannot bind {}: {error}",
+                api.bind
+            );
+            return run_inner(actor, options);
+        }
+    };
     let stop = AtomicBool::new(false);
     thread::scope(|scope| {
         let worker = scope.spawn(|| {
@@ -90,12 +107,15 @@ pub fn run(actor: &CollectionActor, options: Options) -> io::Result<Option<Strin
         result
     })
 }
-fn run_inner(actor: &CollectionActor, options: Options) -> io::Result<Option<String>> {
+fn require_terminal() -> io::Result<()> {
     if !io::stdin().is_terminal() || !io::stdout().is_terminal() {
         return Err(io::Error::other(
             "interactive study requires a terminal on stdin and stdout",
         ));
     }
+    Ok(())
+}
+fn run_inner(actor: &CollectionActor, options: Options) -> io::Result<Option<String>> {
     let capabilities = tanki_term::probe(options.graphics)?;
     let audio = tanki_media::Audio::start_with_options(
         tanki_media::AudioConfig {

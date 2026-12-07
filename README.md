@@ -54,11 +54,14 @@ or a local `path`; URL downloads are unsupported. `apiReflect` lists the
 supported actions. Request formats from Yomitan and Obsidian-to-Anki are
 replayed against a fixture-backed HTTP server in the test suite.
 
-To serve while the TUI runs, add this to tanki's config file:
+The TUI serves the same API while it runs, so opening tanki is enough for
+these tools. If the port is taken (for example by Anki desktop), tanki prints a
+warning and starts without it. Turn it off for one run with `tanki --no-serve`,
+or permanently in tanki's config file, which also holds the server settings:
 
 ```toml
 [connect]
-in_tui = true
+# in_tui = false
 bind = "127.0.0.1:8765"
 # api_key = "YOUR_KEY"
 cors_origins = ["chrome-extension://EXTENSION_ID"]
