@@ -5,7 +5,7 @@
   cards due later today.
 
   One or┌ About tanki ─────────────────────────────────────────────────┐ury
-  them (│tanki 0.0.0                                                   │
+  them (│tanki 0.1.0                                                   │
         │                                                              │
   Enter │tanki is an unofficial, Anki-compatible client. It is not     │
         │affiliated with or endorsed by Ankitects. Anki is a trademark │
@@ -33,7 +33,7 @@ Buffer {
         "  cards due later today.                                                        ",
         "                                                                                ",
         "  One or┌ About tanki ─────────────────────────────────────────────────┐ury     ",
-        "  them (│tanki 0.0.0                                                   │        ",
+        "  them (│tanki 0.1.0                                                   │        ",
         "        │                                                              │        ",
         "  Enter │tanki is an unofficial, Anki-compatible client. It is not     │        ",
         "        │affiliated with or endorsed by Ankitects. Anki is a trademark │        ",

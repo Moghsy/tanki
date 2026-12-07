@@ -6155,7 +6155,7 @@ dependencies = [
 
 [[package]]
 name = "tanki-cli"
-version = "0.0.0"
+version = "0.1.0"
 dependencies = [
  "clap",
  "clap_complete",
@@ -6174,7 +6174,7 @@ dependencies = [
 
 [[package]]
 name = "tanki-connect"
-version = "0.0.0"
+version = "0.1.0"
 dependencies = [
  "axum",
  "base64 0.22.1",
@@ -6188,7 +6188,7 @@ dependencies = [
 
 [[package]]
 name = "tanki-core"
-version = "0.0.0"
+version = "0.1.0"
 dependencies = [
  "anki",
  "anki_i18n",
@@ -6211,7 +6211,7 @@ dependencies = [
 
 [[package]]
 name = "tanki-media"
-version = "0.0.0"
+version = "0.1.0"
 dependencies = [
  "libc",
  "rodio",
@@ -6221,7 +6221,7 @@ dependencies = [
 
 [[package]]
 name = "tanki-plugin"
-version = "0.0.0"
+version = "0.1.0"
 dependencies = [
  "serde",
  "serde_json",
@@ -6232,7 +6232,7 @@ dependencies = [
 
 [[package]]
 name = "tanki-render"
-version = "0.0.0"
+version = "0.1.0"
 dependencies = [
  "anyrender",
  "anyrender_vello_cpu",
@@ -6261,7 +6261,7 @@ dependencies = [
 
 [[package]]
 name = "tanki-term"
-version = "0.0.0"
+version = "0.1.0"
 dependencies = [
  "crossterm",
  "image",
@@ -6272,7 +6272,7 @@ dependencies = [
 
 [[package]]
 name = "tanki-tui"
-version = "0.0.0"
+version = "0.1.0"
 dependencies = [
  "crossterm",
  "ratatui",
@@ -8100,7 +8100,7 @@ checksum = "ec7a2a501ed189703dba8b08142f057e887dfc4b2cc4db2d343ac6376ba3e0b9"
 
 [[package]]
 name = "xtask"
-version = "0.0.0"
+version = "0.1.0"
 dependencies = [
  "tanki-core",
 ]
